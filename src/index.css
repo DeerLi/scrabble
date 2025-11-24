@@ -1,0 +1,280 @@
+:root {
+    --bg-primary: #121212;
+    --bg-secondary: #1e1e1e;
+    --bg-tertiary: #2d2d2d;
+    --text-primary: #ffffff;
+    --text-secondary: #b3b3b3;
+    --accent-color: #bb86fc;
+    --accent-hover: #9965f4;
+    --board-bg: #2b2b2b;
+    --tile-bg: #f0e6d2;
+    --tile-text: #2b2b2b;
+    --multiplier-tw: #ff4d4d;
+    /* Triple Word */
+    --multiplier-dw: #ff99cc;
+    /* Double Word */
+    --multiplier-tl: #3399ff;
+    /* Triple Letter */
+    --multiplier-dl: #99ccff;
+    /* Double Letter */
+    --font-family: 'Inter', system-ui, Avenir, Helvetica, Arial, sans-serif;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-family);
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+#root {
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.app-container {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.app-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    background: var(--bg-secondary);
+    padding: 15px 30px;
+    border-radius: 12px;
+    gap: 30px;
+}
+
+.score-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.score-item .label {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.score-item .value {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.game-area {
+    flex: 1;
+    display: flex;
+    gap: 30px;
+    overflow: hidden;
+    /* Prevent scrolling if board is large, handle inside */
+}
+
+.controls-area {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-width: 300px;
+}
+
+.status-bar {
+    margin-top: 20px;
+    padding: 10px;
+    text-align: center;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    background: var(--bg-secondary);
+    border-radius: 8px;
+}
+
+/* Board Styles */
+.scrabble-board {
+    display: grid;
+    /* 24x24 grid */
+    grid-template-columns: repeat(24, 1fr);
+    grid-template-rows: repeat(24, 1fr);
+    gap: 2px;
+    background-color: var(--board-bg);
+    padding: 10px;
+    border-radius: 8px;
+    aspect-ratio: 1;
+    max-height: 100%;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.4);
+    overflow: auto;
+    /* In case it's too big for small screens */
+}
+
+.board-cell {
+    background-color: var(--bg-tertiary);
+    border-radius: 2px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 0.6rem;
+    /* Smaller font for 24x24 */
+    position: relative;
+    user-select: none;
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.board-cell.tw {
+    background-color: var(--multiplier-tw);
+    color: white;
+}
+
+.board-cell.dw {
+    background-color: var(--multiplier-dw);
+    color: #333;
+}
+
+.board-cell.tl {
+    background-color: var(--multiplier-tl);
+    color: white;
+}
+
+.board-cell.dl {
+    background-color: var(--multiplier-dl);
+    color: #333;
+}
+
+.board-cell.center {
+    background-color: var(--accent-color);
+    color: white;
+}
+
+/* Tile Styles */
+.tile {
+    width: 90%;
+    height: 90%;
+    background-color: var(--tile-bg);
+    color: var(--tile-text);
+    border-radius: 4px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    font-size: 0.8rem;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    cursor: grab;
+    position: relative;
+    z-index: 10;
+}
+
+.tile .points {
+    position: absolute;
+    bottom: 2px;
+    right: 2px;
+    font-size: 0.4em;
+    font-weight: normal;
+}
+
+.tile.placed {
+    cursor: default;
+}
+
+/* Rack Styles */
+.rack-container {
+    background: var(--bg-secondary);
+    padding: 20px;
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    min-height: 60px;
+}
+
+/* Controls Styles */
+.game-controls {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    flex: 1;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.btn-primary {
+    background-color: var(--accent-color);
+    color: var(--bg-primary);
+}
+
+.btn-primary:hover {
+    background-color: var(--accent-hover);
+    transform: translateY(-2px);
+}
+
+.btn-secondary {
+    background-color: var(--bg-tertiary);
+    color: var(--text-primary);
+}
+
+
+/* Probability Styles */
+.probabilities {
+    background: var(--bg-secondary);
+    padding: 15px;
+    border-radius: 8px;
+    margin-top: 20px;
+}
+
+.probabilities h3 {
+    margin-top: 0;
+    font-size: 1rem;
+    color: var(--text-secondary);
+    border-bottom: 1px solid var(--bg-tertiary);
+    padding-bottom: 10px;
+}
+
+.prob-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+}
+
+.prob-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: var(--bg-tertiary);
+    padding: 5px;
+    border-radius: 4px;
+}
+
+.prob-letter {
+    font-weight: bold;
+    color: var(--accent-color);
+}
+
+.prob-value {
+    font-size: 0.7rem;
+    color: var(--text-secondary);
+}
